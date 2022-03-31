@@ -1,8 +1,8 @@
 Welcome to the lapem wiki!
 
-# Scheme
+# Schema
 
-See schema file through file: Schema.fzz
+See schema file Schema.fzz
 
 # Tools
 
@@ -66,8 +66,8 @@ The resulting new wireless network is managed entirely by the Raspberry Pi.
 
 Activate Wifi in file /etc/wpa_supplicant/wpa_supplicant.conf
 
-    ctrl\interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-    update\config=1
+    ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+    update_config=1
     country=FR
     network={
     ssid="Freebox-CKL-I"
@@ -162,7 +162,6 @@ Command to run to activate AP for next boot
 
     sudo cp /etc/dhcpcd-static.conf /etc/dhcpcd.conf
 
- 
 #### Script to Switch
 
 AP → Client : 
@@ -173,14 +172,12 @@ AP → Client
 
 Client → AP
 * file : sclsap.sh
-
   
 ## lapem working directory
 
     /home/pi/lapem
 and
     /home/pi/lapem/music
-
   
 ## Samba
 
