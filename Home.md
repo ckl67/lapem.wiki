@@ -73,6 +73,7 @@ Interface RaspAP
 	Plage DHCP : 10.3.141.50 - 10.3.141.254 
 
 SSID
+
 	SSID : Lapem_Network
 	Mot de passe : secret_password
 
@@ -89,7 +90,6 @@ and
 We can now proceed to the installation of Samba :
     sudo apt-get install samba samba-common-bin
 
-I answer Yes to the DHCP question
 
 For safety, make a backup copy of the default Samba configuration file
 
