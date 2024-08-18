@@ -75,10 +75,6 @@ Stop and restart the Wifi
     sudo pkill wpa_supplicant
     sudo wpa_supplicant -c/etc/wpa_supplicant/wpa_supplicant.conf -iwlan0 -B -Dnl80211,wext
 
-From that point you should be able to access to your raspberry
-Other solution is to use : command 
-
-      sudo nmtui
 
 #### Access point:
 
