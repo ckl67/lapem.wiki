@@ -1,8 +1,10 @@
-Welcome to the lapem wiki!
+Bien venu sur le lapem wiki!
 
 # Basics 
 
 ## Run
+
+Le programme se lance à travers la commande
 
     python3 lapem.py
     
@@ -10,25 +12,23 @@ Welcome to the lapem wiki!
 
 ## Rasbian
 
-Using the Legacy version without desktop environment
-Install Raspberry Pi OS using Raspberry Pi Imager :
+L'installation de l'OS se fait sur PC vers une carte SD, en utilisant l'utilitaire "Raspberry Pi Imager" :
    Rasberry Pi OS Lite 64 bits
   
-## Basic configuration
+## Configuration et installation logiciels de bases
 
 ### In situ
 
-Activate ssh during creation of SD card, with "Raspberry Pi Imager"
-Or afterwards with : 
+Activer le ssh durant l'installation avec "Raspberry Pi Imager"
+Cette opération peut être faite par la suite, en connectant un clavier et une écran HDMI sur le Raspberry 
 
     raspi-config
 
-### Enable AP
+### Création d'un point d'accès
 
-The solution is [RaspAP](https://raspap.com/#quick) or [RaspAP en Français](https://www.framboise314.fr/un-point-dacces-wifi-avec-raspap-un-raspberry-pi-5-et-bookworm/)
+Après plusieurs tentatives, et pour aller au plus simple la solution qui a été retenue est [RaspAP](https://raspap.com/#quick) en [Français](https://www.framboise314.fr/un-point-dacces-wifi-avec-raspap-un-raspberry-pi-5-et-bookworm/)
 
-
-By connecting the LAN, we can Switch from AP(10.3.141.x) to LAN (192.168.1.x)
+Par cette mesure, en connectant l'interface réseau sur le LAN, il est possible de jongler entre le Wifi AP(10.3.141.x) et LAN (192.168.1.x)
 
 ## lapem working directory
 
