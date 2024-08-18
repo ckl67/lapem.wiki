@@ -30,6 +30,23 @@ Après plusieurs tentatives, et pour aller au plus simple la solution qui a ét�
 
 Par cette mesure, en connectant l'interface réseau sur le LAN, il est possible de jongler entre le Wifi AP(10.3.141.x) et LAN (192.168.1.x)
 
+Mettre à jour le système conformément aux consignes de RaspAP :
+
+    sudo apt-get update
+    sudo apt-get full-upgrade
+    sudo reboot
+
+Il faut maintenant définir le pays dans raspi-config :
+
+    sudo raspi-config`
+
+Allez sur l’option 5 Localisation Options puis  Entrée
+
+Installer RaspAP sur Raspberry Pi 
+Saisissez la commande suivante
+
+    curl -sL https://install.raspap.com | bash
+
 ## lapem working directory
 
     /home/pi/lapem
