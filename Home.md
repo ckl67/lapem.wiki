@@ -38,14 +38,19 @@ Mettre à jour le système conformément aux consignes de RaspAP :
 
 Il faut maintenant définir le pays dans raspi-config :
 
-    sudo raspi-config`
+    sudo raspi-config
 
-Allez sur l’option 5 Localisation puis spécifier France
+Allez sur l’option 5 Localisation puis spécifier le pays pour la connexion Wifi = France
 
 Installer RaspAP sur Raspberry Pi 
 Saisissez la commande suivante
 
     curl -sL https://install.raspap.com | bash
+
+L’installation démarre et vous propose des options par défaut que vous pouvez accepter en cliquant sur y  ou  en tapant sur Entrée puisque Y est la valeur par défaut (en majuscule). 
+On valide par exemple le bloqueur de pubs. 
+Je n’ai pas validé OpenVPN et RestAPI dont je n’ai pas besoin. 
+De même pour WireGuard et le VPN provider.
 
 Après un redémarrage, le réseau AP sans fil sera configuré comme suit :
 
