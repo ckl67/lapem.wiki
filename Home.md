@@ -65,7 +65,7 @@ The resulting new wireless network is managed entirely by the Raspberry Pi.
  
 #### Wifi
 
-Activate Wifi in file /etc/wpa_supplicant/wpa_supplicant.conf
+Activate Wifi in file sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
 
     ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
     update_config=1
@@ -82,7 +82,10 @@ Stop and restart the Wifi
     sudo pkill wpa_supplicant
     sudo wpa_supplicant -c/etc/wpa_supplicant/wpa_supplicant.conf -iwlan0 -B -Dnl80211,wext
 
-From that point you should be able 
+From that point you should be able to access to your raspberry
+Other solution is to use : command 
+
+      sudo nmtui
 
 #### Access point:
 
@@ -149,7 +152,7 @@ AP needs to have a static address: configured in etc/dhcpcd.conf
 #Static IP
 
     interface wlan0
-    static ip_address=10.3.141/24
+    static ip_address=10.3.141.1/24
     nohook wpa_supplicant
 
     sudo cp /etc/dhcpcd.conf /etc/dhcpcd-static.conf
@@ -174,7 +177,7 @@ AP → Client
 * file : sap2clnsap.sh
 
 Client → AP
-* file : sclsap.sh
+* file : scl2ap.sh
   
 ## lapem working directory
 
