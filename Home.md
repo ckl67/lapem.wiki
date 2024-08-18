@@ -61,6 +61,21 @@ Après un redémarrage, le réseau AP sans fil sera configuré comme suit :
     SSID : raspi-webgui 
     Mot de passe : ChangeMe
 
+Pour info, il est bien évidemment possible de se connecter à travers l'interface LAN  : http://192.168.1.103/
+
+Configuration HotSpot
+
+Interface RaspAP
+
+	Adresse IP : 10.3.141.1 
+	Nom d'utilisateur : admin 
+	Mot de passe : secret 
+	Plage DHCP : 10.3.141.50 - 10.3.141.254 
+
+SSID
+	SSID : Lapem_Network
+	Mot de passe : secret_password
+
 ## lapem working directory
 
     /home/pi/lapem
