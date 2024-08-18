@@ -40,12 +40,21 @@ Il faut maintenant définir le pays dans raspi-config :
 
     sudo raspi-config`
 
-Allez sur l’option 5 Localisation Options puis  Entrée
+Allez sur l’option 5 Localisation puis spécifier France
 
 Installer RaspAP sur Raspberry Pi 
 Saisissez la commande suivante
 
     curl -sL https://install.raspap.com | bash
+
+Après un redémarrage, le réseau AP sans fil sera configuré comme suit :
+
+    Adresse IP : 10.3.141.1 
+    Nom d'utilisateur : admin 
+    Mot de passe : secret 
+    Plage DHCP : 10.3.141.50 - 10.3.141.254 
+    SSID : raspi-webgui 
+    Mot de passe : ChangeMe
 
 ## lapem working directory
 
