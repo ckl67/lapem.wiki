@@ -2,44 +2,37 @@ Welcome to the lapem wiki!
 
 # Basics 
 
-## Access 
-
-* Possible 
-    * ssh
-* Recommendation 
-    * Visual Studio code 
-
 ## Run
 
     python3 lapem.py
     
 # Installation
 
-# Other
-
 ## Rasbian
 
 Using the Legacy version without desktop environment
 Install Raspberry Pi OS using Raspberry Pi Imager :
-Raspberry version 
-* Rasberry Pi OS Lite 64 bits
+   Rasberry Pi OS Lite 64 bits
   
 ## Basic configuration
 
-### SSH
+### In situ
 
-SSH access through
-
-Connect a keyboard and the HDMI on your Raspberry, then activate ssh
+Access through the Connection of a keyboard and the HDMI on your Raspberry.
+Then activate ssh,
+Or better activate ssh during creation of SD card, with "Raspberry Pi Imager"
 
     raspi-config
 
 ### Enable Wifi
 
-It is very important to activate the Wifi through raspi-config, specify SSID and Key
+It is very important to activate and Wifi through raspi-config, specify SSID and Key
+I have seen that it is better with  
 
-You can do it differently, in command line, but you might as well use "raspi-config" for the first time
-    
+   sudo nmtui
+   
+After that you can connect to Raspberry through Lan or Wifi (2 @IP)
+
 ### Update
 
     sudo apt-get update
@@ -144,7 +137,7 @@ Then activate the dnsmasq service at boot:
  
 #### AP as static
 
-AP needs to have a static address: configured in etc/dhcpcd.conf
+AP needs to have a static address: configured in sudo nano etc/dhcpcd.conf
 
     sudo cp /etc/dhcpcd.conf /etc/dhcpcd-dynamic.conf
     sudo nano /etc/dhcpcd.conf
