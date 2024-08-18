@@ -1,10 +1,6 @@
 Welcome to the lapem wiki!
 
-# Schema
-
-See schema file Schema.fzz
-
-# Tools
+# Basics 
 
 ## Access 
 
@@ -18,16 +14,23 @@ See schema file Schema.fzz
     python3 lapem.py
     
 # Installation
-  
+
+# Other
+
 ## Rasbian
 
 Using the Legacy version without desktop environment
+Install Raspberry Pi OS using Raspberry Pi Imager :
+Raspberry version 
+* Rasberry Pi OS Lite 64 bits
   
 ## Basic configuration
 
 ### SSH
 
 SSH access through
+
+Connect a keyboard and the HDMI on your Raspberry, then activate ssh
 
     raspi-config
 
@@ -48,19 +51,17 @@ You can do it differently, in command line, but you might as well use "raspi-con
 
 Raspberry Pi will work either in Wifi Client mode, or as an Access Point
 
-In order to function as an access point, the Raspberry Pi must have the hostapd access point software package installed
+For that the Raspberry Pi must have the hostapd access point software package installed
 
 In order to provide network management services (DNS, DHCP) to wireless clients, the Raspberry Pi must have the dnsmasq software package installed
 
-All information at [Raspberry documentation](https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-routed-wireless-access-point)
-
+All information at [Raspberry documentation](https://raspberrypi-guide.github.io/networking/create-wireless-access-point)
     
 ### Manual Installation
 
 A Raspberry Pi in an Ethernet network, can be used as a wireless access point, creating a secondary network. 
 
 The resulting new wireless network is managed entirely by the Raspberry Pi.
-
  
 #### Wifi
 
@@ -74,10 +75,14 @@ Activate Wifi in file /etc/wpa_supplicant/wpa_supplicant.conf
     psk="xxxxxxxxx"
     }
 
+ with psk your personal wifi code
+
 Stop and restart the Wifi
 
     sudo pkill wpa_supplicant
     sudo wpa_supplicant -c/etc/wpa_supplicant/wpa_supplicant.conf -iwlan0 -B -Dnl80211,wext
+
+From that point you should be able 
 
 #### Access point:
 
@@ -128,12 +133,10 @@ To configure the distribution DHCP IP range we need to configure /etc/dnsmasq.co
 
 At the bottom of the file we need to add the following lines.
 
-    interface=wlan0
-    dhcp-range=10.3.1450,10.3.14255,12h
-    activate the dnsmasq service at boot:
+   interface=wlan0
+    dhcp-range=10.3.141.2,10.3.141.50,255.255.255.0,24h
 
-Then
-
+Then activate the dnsmasq service at boot:
     sudo systemctl enable dnsmasq.service
  
 #### AP as static
@@ -272,3 +275,7 @@ If your program does an infinite loop, you must launch it in the background by a
 To verify that the lapem program is running, run the command
 
     ps -ef | grep lapem
+
+# Schema
+
+See schema file Schema.fzz
