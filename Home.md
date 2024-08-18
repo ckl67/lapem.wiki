@@ -125,7 +125,7 @@ To configure the distribution DHCP IP range we need to configure /etc/dnsmasq.co
 
 At the bottom of the file we need to add the following lines.
 
-   interface=wlan0
+    interface=wlan0
     dhcp-range=10.3.141.2,10.3.141.50,255.255.255.0,24h
 
 Then activate the dnsmasq service at boot:
@@ -133,7 +133,7 @@ Then activate the dnsmasq service at boot:
  
 #### AP as static
 
-AP needs to have a static address: configured in sudo nano etc/dhcpcd.conf
+AP needs to have a static address
 
     sudo cp /etc/dhcpcd.conf /etc/dhcpcd-dynamic.conf
     sudo nano /etc/dhcpcd.conf
