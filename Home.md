@@ -13,7 +13,7 @@ Le programme se lance à travers la commande
 ## Rasbian
 
 L'installation de l'OS se fait sur PC vers une carte SD, en utilisant l'utilitaire "Raspberry Pi Imager" :
-   Rasberry Pi OS Lite 64 bits
+	Rasberry Pi OS Lite 64 bits
   
 ## Configuration et installation logiciels de bases
 
@@ -22,7 +22,7 @@ L'installation de l'OS se fait sur PC vers une carte SD, en utilisant l'utilitai
 Activer le ssh durant l'installation avec "Raspberry Pi Imager"
 Cette opération peut être faite par la suite, en connectant un clavier et une écran HDMI sur le Raspberry 
 
-    raspi-config
+	raspi-config
 
 ### Création d'un point d'accès
 
@@ -61,7 +61,7 @@ Après un redémarrage, le réseau AP sans fil sera configuré comme suit :
     SSID : raspi-webgui 
     Mot de passe : ChangeMe
 
-Pour info, il est bien évidemment possible de se connecter à travers l'interface LAN  : http://192.168.1.103/
+Pour info, il est bien évidemment possible de se connecter à travers l'interface LAN  : http://192.168.1.103/ pour configure le HotSpot
 
 Configuration HotSpot
 
@@ -77,105 +77,108 @@ SSID
 	SSID : Lapem_Network
 	Mot de passe : secret_password
 
-## lapem working directory
+## lapem Répertoire de travail 
 
     /home/pi/lapem
 and
     /home/pi/lapem/music
-  
+
+# Transfert fichier 
+
+Se pose la question du moyen de transférer le fichier musique vers le lapem
+
+Il existe de nombreuses solutions pour construire un Raspberry Pi NAS (Network attached storage). 
+Voir l'article : [Serveur NAS](https://pimylifeup.com/raspberry-pi-nas/)
+
+Je n'ai pas réussi à utiliser Samba
+
+## NFS
+
+Installation
+
+	sudo apt install nfs-kernel-server -y
+ 
+ Le Répertoirepartagé sera : /home/pi/lapem/music
+ 
+La prochaine chose à faire est d'attribuer les droits corrects au dossier que nous voulons partager sur le réseau.
+
+	sudo chown -R pi:pi /home/pi/lapem/music
+	sudo find /home/pi/lapem/music -type d -exec chmod 755 {} \;
+	sudo find /home/pi/lapem/music -type f -exec chmod 644 {} \;
+
+
+Ensuite, nous devons récupérer le "gid" (Group id) et le "uid" (User id) de l'utilisateur que vous souhaitez utiliser pour accéder aux fichiers.
+
+	id pi
+	
+A partir de la commande précédente,notez les valeurs gid et uid car vous en aurez besoin pour une étape ultérieure.
+
+	uid=1000(pi) gid=1000(pi)
+	
+Maintenant que nous avons tout ce qu'il nous faut et que nous avons préparé un dossier à partager. 
+Nous devons modifier le fichier "exports" en exécutant la commande ci-dessous.
+Le logiciel du serveur NFS du Raspberry Pi que nous avons installé précédemment lit ce fichier pour savoir quels répertoires partager via le protocole NFS.
+
+	sudo nano /etc/exports
+
+Si vous souhaitez partager le dossier de manière à ce que n'importe qui puisse y accéder et y lire et écrire, vous pouvez insérer la ligne suivante sans problème.
+Nous allons détailler cette ligne afin que vous puissiez comprendre ce qu'elle fait. Vous pouvez toutefois lire la documentation sur le fichier "exports" de NFS.
+
+Assurez-vous de remplacer "anonuid" par la valeur "uid" et "anongid" par la valeur "gid" que vous avez récupérée.
+
+	/home/pi/lapem/music *(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+
+Pour que notre dossier nouvellement ajouté soit accessible via le protocole NFS, nous devons lancer le paquetage "exportfs" en exécutant la commande ci-dessous.
+Cette application met à jour la table des exportations disponibles pour le serveur NFS.
+
+	sudo exportfs -ra
+
+
+Outre l'exécution du paquetage "exportfs", nous devons également redémarrer le module serveur du noyau NFS.
+Nous pouvons redémarrer ce service en utilisant la commande suivante dans le terminal.
+
+	sudo systemctl restart nfs-kernel-server
+	
 ## Samba
 
-[https://raspberry-pi.fr/raspberry-pi-nas-samba/](https://raspberry-pi.fr/raspberry-pi-nas-samba/)
+NE PAS UTILISER, CAR INCOPATIBLE AVEC RASAP
 
-We can now proceed to the installation of Samba :
-    sudo apt-get install samba samba-common-bin
+# Connexion 
 
+Comme indiqué, nous disposons de deux modes de connexion
 
-For safety, make a backup copy of the default Samba configuration file
-
-    sudo cp /etc/samba/smb.conf /etc/samba/smb.conf.org
-
-After that we will edit the configuration file.
-
-    sudo nano /etc/samba/smb.conf
-
-At the end of the file add
-
-    [lapemcode]
-        comment= Lapem code 
-        path = /home/pi/lapem
-        valid users = @users
-        force group = users
-        create mask = 0660
-        directory mask = 0771
-        read only = no
-
-    [lapem]
-        comment= Lapem music
-        path = /home/pi/lapem/music
-        valid users = @users
-        force group = users
-        create mask = 0660
-        directory mask = 0771
-        read only = no
-
-Close the file by saving it and restart samba
-
-    sudo /etc/init.d/smbd restart
-
-### Samba password
-
-The most important thing is to add a user to samba.
-In our example we will add the user pi.
-
-    sudo smbpasswd -a pi
-    Password: raspberry
-
-# Connexion Samba
-
-As mentioned we have 2 connection modes
-
-    \\192.168.140\lapem
-    \\192.168.140\lapemcode
-    \\10.3.141\lapem
+    //192.168.103/lapem
+    //10.3.141.1/lapem
 
     Login : pi
     Password : raspberry
 
-Ubuntu
-
-    smb://192.168.63/lapemcode/
-
-# Program lapem
+# Programme lapem
 
   
-## Help
+## Aide
 
-lapem uses pygame to play music, it must be installed
+lapem utilise pygame pour jouer de la musique, il doit être installé
 
     sudo apt-get install python-pygame
 
+## Autre
+
+### Lancement au démarrage
+
+Pour lancer un programme au démarrage du Raspberry Pi, il suffit de modifier le fichier :/etc/rc.local
+
+Pour que le programme soit lancé, il suffit d'ajouter la ligne de commande appelant votre programme **exit 0**.
   
-## Other
+	sleep 3
+	/usr/bin/python3 /home/pi/lapem/lapem.py &
 
-### Launching at startup
+Le programme doit rendre le script au programme ou le Raspberry Pi ne finira jamais de démarrer. 
+Si votre programme fait une boucle infinie, vous devez le lancer en arrière-plan en ajoutant un & après la commande. 
 
-To launch a program at boot time of the Raspberry Pi, you just have to modify the file :/etc/rc.local
+## Vérification
 
-In order for the program to be launched, simply add the command line calling your program **exit 0**.
+Pour vérifier que le programme lapem est en cours d'exécution, exécutez la commande
 
-    sleep 3
-    /usr/bin/python3 /home/pi/lapem/lapem.py &
+	ps -ef | grep lapem
 
-The program must give the script back to the program or Raspberry Pi will never finish booting. 
-If your program does an infinite loop, you must launch it in the background by adding a & after the command. 
-  
-## Checking
-
-To verify that the lapem program is running, run the command
-
-    ps -ef | grep lapem
-
-# Schema
-
-See schema file Schema.fzz
