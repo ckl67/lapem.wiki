@@ -19,16 +19,27 @@ L'installation de l'OS se fait sur PC vers une carte SD, en utilisant l'utilitai
 
 ### In situ
 
-Activer le ssh durant l'installation avec "Raspberry Pi Imager"
+Activer le ssh durant l'installation avec "Raspberry Pi Imager" ainsi que votre SSID de connexion 
 Cette opération peut être faite par la suite, en connectant un clavier et une écran HDMI sur le Raspberry 
 
 	raspi-config
 
+Si ssh a été activé, à l'aide d'un [scanner réseau](https://www.advanced-ip-scanner.com/fr/), on peut récupérer l'adresse IP du Raspberry.
+Connexion ssh avec l'outil [mobaxterm](https://mobaxterm.mobatek.net/)
+ 	
+***J'ai à plusieurs fois constaté qu'il était nécessaire de connecter l'écran HDMI, et de consulter l'écran pour que la connexion ssh s'active !***
+
+### Connexion
+
+Il est conseiller
 ### Création d'un point d'accès
 
 Après plusieurs tentatives, et pour aller au plus simple la solution qui a été retenue est [RaspAP](https://raspap.com/#quick) en [Français](https://www.framboise314.fr/un-point-dacces-wifi-avec-raspap-un-raspberry-pi-5-et-bookworm/)
 
 Par cette mesure, en connectant l'interface réseau sur le LAN, il est possible de jongler entre le Wifi AP(10.3.141.x) et LAN (192.168.1.x)
+
+ATTENTION 
+**Problème constaté sur le PC du travail qui doit bloquer l'accès à RASPAP à travers Firewall ou Zscaler !**
 
 Mettre à jour le système conformément aux consignes de RaspAP :
 
@@ -36,11 +47,13 @@ Mettre à jour le système conformément aux consignes de RaspAP :
     sudo apt-get full-upgrade
     sudo reboot
 
-Il faut maintenant définir le pays dans raspi-config :
+Il faut ensuite définir le pays dans raspi-config :
+''E
 
     sudo raspi-config
 
-Allez sur l’option 5 Localisation puis spécifier le pays pour la connexion Wifi = France
+Allez sur l’option 5 Localisation.
+Puis spécifier le pays pour la connexion WLAN : Option L4 = France
 
 Installer RaspAP sur Raspberry Pi 
 Saisissez la commande suivante
