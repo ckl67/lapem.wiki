@@ -31,7 +31,8 @@ Connexion ssh avec l'outil [mobaxterm](https://mobaxterm.mobatek.net/)
 
 ### Connexion
 
-Il est conseiller
+Il est conseiller de connecter le lecteur 
+![Test](https://github.com/ckl67/lapem/blob/main/autres/Wiki_Images/Lapem_1.png)
 ### Création d'un point d'accès
 
 Après plusieurs tentatives, et pour aller au plus simple la solution qui a été retenue est [RaspAP](https://raspap.com/#quick) en [Français](https://www.framboise314.fr/un-point-dacces-wifi-avec-raspap-un-raspberry-pi-5-et-bookworm/)
