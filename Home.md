@@ -77,10 +77,8 @@ SSID
 	SSID : Lapem_Network
 	Mot de passe : secret_password
 
-## lapem Répertoire de travail 
+# lapem Répertoire de travail 
 
-    /home/pi/lapem
-and
     /home/pi/lapem/music
 
 # Transfert fichier 
@@ -90,7 +88,8 @@ Se pose la question du moyen de transférer le fichier musique vers le lapem
 Il existe de nombreuses solutions pour construire un Raspberry Pi NAS (Network attached storage). 
 Voir l'article : [Serveur NAS](https://pimylifeup.com/raspberry-pi-nas/)
 
-Je n'ai pas réussi à utiliser Samba
+Je n'ai pas réussi à utiliser Samba. Incompatibilité avec RASAP
+
 
 ## NFS
 
@@ -105,7 +104,6 @@ La prochaine chose à faire est d'attribuer les droits corrects au dossier que n
 	sudo chown -R pi:pi /home/pi/lapem/music
 	sudo find /home/pi/lapem/music -type d -exec chmod 755 {} \;
 	sudo find /home/pi/lapem/music -type f -exec chmod 644 {} \;
-
 
 Ensuite, nous devons récupérer le "gid" (Group id) et le "uid" (User id) de l'utilisateur que vous souhaitez utiliser pour accéder aux fichiers.
 
@@ -139,9 +137,6 @@ Nous pouvons redémarrer ce service en utilisant la commande suivante dans le te
 
 	sudo systemctl restart nfs-kernel-server
 	
-## Samba
-
-NE PAS UTILISER, CAR INCOPATIBLE AVEC RASAP
 
 # Connexion 
 
@@ -160,7 +155,7 @@ Comme indiqué, nous disposons de deux modes de connexion
 
 lapem utilise pygame pour jouer de la musique, il doit être installé
 
-    sudo apt-get install python-pygame
+	sudo apt install python3-pygame
 
 ## Autre
 
@@ -168,7 +163,7 @@ lapem utilise pygame pour jouer de la musique, il doit être installé
 
 Pour lancer un programme au démarrage du Raspberry Pi, il suffit de modifier le fichier :/etc/rc.local
 
-Pour que le programme soit lancé, il suffit d'ajouter la ligne de commande appelant votre programme **exit 0**.
+Pour que le programme soit lancé, il suffit d'ajouter la ligne de commande appelant votre programme avant le **exit 0**.
   
 	sleep 3
 	/usr/bin/python3 /home/pi/lapem/lapem.py &
