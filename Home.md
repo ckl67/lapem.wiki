@@ -157,9 +157,20 @@ lapem utilise pygame pour jouer de la musique, il doit être installé
 
 	sudo apt install python3-pygame
 
-## Autre
+# Autre
 
-### Lancement au démarrage
+## Python 3
+
+Au lancement du programme dans le cas d'Erreur :
+
+	RuntimeError: Failed to add edge detection
+
+J'ai résolu le problème en installant la nouvelle librairie gpio :
+
+	sudo apt remove python3-rpi.gpio
+	sudo apt install python3-rpi-lgpio
+ 
+## Lancement au démarrage
 
 Pour lancer un programme au démarrage du Raspberry Pi, il suffit de modifier le fichier :/etc/rc.local
 
@@ -177,3 +188,6 @@ Pour vérifier que le programme lapem est en cours d'exécution, exécutez la co
 
 	ps -ef | grep lapem
 
+## Schéma
+
+Voir dans répertoire autres
