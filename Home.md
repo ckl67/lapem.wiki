@@ -2,6 +2,24 @@ Bien venu sur le lapem wiki!
 
 # Basics 
 
+## Modèle
+
+Raspberry Pi 3 Model B
+Rasberry Pi OS Lite 64 bits
+
+## Définition
+
+* Répéteur :
+	est un appareil qui va étendre le signal Wifi
+* Hotspot:
+	est un lieu physique où les gens peuvent obtenir un accès à Internet, généralement en utilisant le Wi-Fi 
+* Point d'accès (AP) 
+	est une connexion (sans fil ou câblée) qui permet à un appareil de se connecter à un réseau.
+* Point d'accès sans fil (WAP) 
+	est un dispositif matériel de mise en réseau qui permet à un appareil compatible Wi-Fi de se connecter à un réseau câblé. 
+	Le point d'accès sans fil se connecte généralement à un routeur (via un réseau câblé) en tant que dispositif autonome, 
+	mais il peut également faire partie intégrante du routeur lui-même.
+
 ## Run
 
 Le programme se lance à travers la commande
@@ -12,7 +30,11 @@ Le programme se lance à travers la commande
 
 ## Rasbian
 
-L'installation de l'OS se fait sur PC vers une carte SD, en utilisant l'utilitaire "Raspberry Pi Imager" :
+L'installation de l'OS se fait sur PC vers une carte SD, en utilisant l'utilitaire [Raspberry Pi Imager](https://www.raspberrypi.com/software/):
+Attention au choix du modèle 
+Dans mon cas : 
+
+	Raspberry Pi 3 Model B
 	Rasberry Pi OS Lite 64 bits
   
 ## Configuration et installation logiciels de bases
@@ -22,25 +44,31 @@ L'installation de l'OS se fait sur PC vers une carte SD, en utilisant l'utilitai
 Activer le ssh durant l'installation avec "Raspberry Pi Imager" ainsi que votre SSID de connexion 
 Cette opération peut être faite par la suite, en connectant un clavier et une écran HDMI sur le Raspberry 
 
-	raspi-config
+	sudo raspi-config
 
 Si ssh a été activé, à l'aide d'un [scanner réseau](https://www.advanced-ip-scanner.com/fr/), on peut récupérer l'adresse IP du Raspberry.
 Connexion ssh avec l'outil [mobaxterm](https://mobaxterm.mobatek.net/)
  	
-***J'ai à plusieurs fois constaté qu'il était nécessaire de connecter l'écran HDMI, et de consulter l'écran pour que la connexion ssh s'active !***
+***Il peut être intéressant de connecter l'écran HDMI, et de voir l'état d'avancement après reboot !***
 
 ### Connexion
 
-Il est conseiller de connecter le lecteur 
-![Test](https://github.com/ckl67/lapem/blob/main/autres/Wiki_Images/Lapem_1.png)
+Lapem intègre un point d'accès Wifi.
+Pour une question de mise à jour, debug, il faut ouvrir le Lapem est connecter Raspberry sur le réseau 
+Idem pour procéder à l'installation.
+ 
+![Lapem](https://github.com/ckl67/lapem/blob/main/autres/Wiki_Images/Lapem_1.png)
+
 ### Création d'un point d'accès
 
 Après plusieurs tentatives, et pour aller au plus simple la solution qui a été retenue est [RaspAP](https://raspap.com/#quick) en [Français](https://www.framboise314.fr/un-point-dacces-wifi-avec-raspap-un-raspberry-pi-5-et-bookworm/)
 
-Par cette mesure, en connectant l'interface réseau sur le LAN, il est possible de jongler entre le Wifi AP(10.3.141.x) et LAN (192.168.1.x)
+Par cette mesure, en connectant l'interface réseau sur le LAN, il est possible de jongler entre la connexion Wifi AP(10.3.141.x) et LAN (192.168.1.x)
 
-ATTENTION 
-**Problème constaté sur le PC du travail qui doit bloquer l'accès à RASPAP à travers Firewall ou Zscaler !**
+**ATTENTION** 
+
+Problème constaté sur le PC du travail qui bloque l'accès à RASPAP à travers Firewall ou Zscaler !
+Il est donc préférable d'utiliser un Ubuntu (même en VM !)
 
 Mettre à jour le système conformément aux consignes de RaspAP :
 
@@ -49,7 +77,6 @@ Mettre à jour le système conformément aux consignes de RaspAP :
     sudo reboot
 
 Il faut ensuite définir le pays dans raspi-config :
-''E
 
     sudo raspi-config
 
@@ -61,25 +88,26 @@ Saisissez la commande suivante
 
     curl -sL https://install.raspap.com | bash
 
-L’installation démarre et vous propose des options par défaut que vous pouvez accepter en cliquant sur y  ou  en tapant sur Entrée puisque Y est la valeur par défaut (en majuscule). 
+L’installation démarre et vous propose des options par défaut que vous pouvez accepter en cliquant sur y ou en tapant sur Entrée puisque Y est la valeur par défaut (en majuscule). 
 On valide par exemple le bloqueur de pubs. 
 Je n’ai pas validé OpenVPN et RestAPI dont je n’ai pas besoin. 
 De même pour WireGuard et le VPN provider.
 
 Après un redémarrage, le réseau AP sans fil sera configuré comme suit :
-
+	
+	Connexion Wifi
     Adresse IP : 10.3.141.1 
     Nom d'utilisateur : admin 
     Mot de passe : secret 
     Plage DHCP : 10.3.141.50 - 10.3.141.254 
+
     SSID : raspi-webgui 
     Mot de passe : ChangeMe
 
-Pour info, il est bien évidemment possible de se connecter à travers l'interface LAN  : http://192.168.1.103/ pour configure le HotSpot
+Pour info, il est bien évidemment possible de se connecter à travers l'interface LAN  : http://192.168.168 pour configurer le Point d'accès
 
-Configuration HotSpot
 
-Interface RaspAP
+## Interface Webgui RaspAP
 
 	Adresse IP : 10.3.141.1 
 	Nom d'utilisateur : admin 
@@ -88,8 +116,21 @@ Interface RaspAP
 
 SSID
 
-	SSID : Lapem_Network
-	Mot de passe : secret_password
+	SSID : LapemNetwork
+	Mot de passe : SecretPassword
+
+Connexion : http://10.3.141.1
+
+**ATTENTION** 
+
+Problème constaté sur le PC du travail qui bloque l'accès à RASPAP à travers Firewall ou Zscaler !
+Il est donc préférable d'utiliser un Ubuntu (même en VM !)
+
+# lapem Code
+
+Le code se trouve sur https://github.com/ckl67/lapem.git
+Il est possible de transférer le code à travers Mobaxterm
+Ou de préférence faire le développement à travers Visual Studio Code
 
 # lapem Répertoire de travail 
 
@@ -97,73 +138,60 @@ SSID
 
 # Transfert fichier 
 
-Se pose la question du moyen de transférer le fichier musique vers le lapem
 
-Il existe de nombreuses solutions pour construire un Raspberry Pi NAS (Network attached storage). 
-Voir l'article : [Serveur NAS](https://pimylifeup.com/raspberry-pi-nas/)
+## Samba
 
-Je n'ai pas réussi à utiliser Samba. Incompatibilité avec RASAP
+[Raspberry pi nas samba](https://raspberry-pi.fr/raspberry-pi-nas-samba/)
 
+Nous pouvons maintenant procéder à l'installation de Samba :
 
-## NFS
+    sudo apt-get install samba samba-common-bin
 
-Installation
+Par sécurité, faites une copie de sauvegarde du fichier de configuration par défaut de Samba
 
-	sudo apt install nfs-kernel-server -y
- 
- Le Répertoirepartagé sera : /home/pi/lapem/music
- 
-La prochaine chose à faire est d'attribuer les droits corrects au dossier que nous voulons partager sur le réseau.
+    sudo cp /etc/samba/smb.conf /etc/samba/smb.conf.org
 
-	sudo chown -R pi:pi /home/pi/lapem/music
-	sudo find /home/pi/lapem/music -type d -exec chmod 755 {} \;
-	sudo find /home/pi/lapem/music -type f -exec chmod 644 {} \;
+Ensuite, nous allons éditer le fichier de configuration.
 
-Ensuite, nous devons récupérer le "gid" (Group id) et le "uid" (User id) de l'utilisateur que vous souhaitez utiliser pour accéder aux fichiers.
+    sudo nano /etc/samba/smb.conf
 
-	id pi
-	
-A partir de la commande précédente,notez les valeurs gid et uid car vous en aurez besoin pour une étape ultérieure.
+A la fin du fichier, ajouter
 
-	uid=1000(pi) gid=1000(pi)
-	
-Maintenant que nous avons tout ce qu'il nous faut et que nous avons préparé un dossier à partager. 
-Nous devons modifier le fichier "exports" en exécutant la commande ci-dessous.
-Le logiciel du serveur NFS du Raspberry Pi que nous avons installé précédemment lit ce fichier pour savoir quels répertoires partager via le protocole NFS.
+    [lapem]
+        comment= Lapem music
+        path = /home/pi/lapem/music
+        valid users = @users
+        force group = users
+        create mask = 0660
+        directory mask = 0771
+        read only = no
 
-	sudo nano /etc/exports
+Fermez le fichier en l'enregistrant et redémarrez smba.
 
-Si vous souhaitez partager le dossier de manière à ce que n'importe qui puisse y accéder et y lire et écrire, vous pouvez insérer la ligne suivante sans problème.
-Nous allons détailler cette ligne afin que vous puissiez comprendre ce qu'elle fait. Vous pouvez toutefois lire la documentation sur le fichier "exports" de NFS.
+Faites en sorte que les répertoires lapem ont bien été transféré vers votre Raspberry, puis
 
-Assurez-vous de remplacer "anonuid" par la valeur "uid" et "anongid" par la valeur "gid" que vous avez récupérée.
+    sudo /etc/init.d/smbd restart
 
-	/home/pi/lapem/music *(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+### Samba password
 
-Pour que notre dossier nouvellement ajouté soit accessible via le protocole NFS, nous devons lancer le paquetage "exportfs" en exécutant la commande ci-dessous.
-Cette application met à jour la table des exportations disponibles pour le serveur NFS.
+La chose la plus importante est d'ajouter un utilisateur à samba. Dans notre exemple, nous ajouterons l'utilisateur pi.
 
-	sudo exportfs -ra
+    sudo smbpasswd -a pi
+    Password: raspberry
 
+# Connexion Samba
 
-Outre l'exécution du paquetage "exportfs", nous devons également redémarrer le module serveur du noyau NFS.
-Nous pouvons redémarrer ce service en utilisant la commande suivante dans le terminal.
-
-	sudo systemctl restart nfs-kernel-server
-	
-
-# Connexion 
-
-Comme indiqué, nous disposons de deux modes de connexion
-
-    //192.168.103/lapem
-    //10.3.141.1/lapem
+Après les avoir installés, connectez-vous au réseau WiFi de Lapem puis accédez à votre partage Samba 
+avec smb://10.3.141.1/lapem (Linux) ou \10.3.141.1\lapem (Windows).
 
     Login : pi
     Password : raspberry
+	
+# Autres 
+Il existe de nombreuses solutions pour construire un Raspberry Pi NAS (Network attached storage). 
+Voir l'article : [Serveur NAS](https://pimylifeup.com/raspberry-pi-nas/)
 
 # Programme lapem
-
   
 ## Aide
 
@@ -171,7 +199,7 @@ lapem utilise pygame pour jouer de la musique, il doit être installé
 
 	sudo apt install python3-pygame
 
-# Autre
+# Adaptation 
 
 ## Python 3
 
@@ -188,6 +216,8 @@ J'ai résolu le problème en installant la nouvelle librairie gpio :
 
 Pour lancer un programme au démarrage du Raspberry Pi, il suffit de modifier le fichier :/etc/rc.local
 
+	sudo nano /etc/rc.local
+	
 Pour que le programme soit lancé, il suffit d'ajouter la ligne de commande appelant votre programme avant le **exit 0**.
   
 	sleep 3
