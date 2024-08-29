@@ -121,7 +121,6 @@ Pour info, il est bien évidemment possible de se connecter à travers l'interfa
 Par la suite il faut se connecter sur l'interface RaspAp et modifier la configuration du point d'accès comme suit:
 
 SSID
-
 	SSID : LapemNetwork
 	Mot de passe : SecretPassword
 
