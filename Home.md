@@ -7,6 +7,8 @@ Bien venu sur le lapem wiki!
 Raspberry Pi 3 Model B
 Rasberry Pi OS Lite 64 bits
 
+![pinout](https://github.com/ckl67/lapem/blob/main/autres/Wiki_Images/raspberry_pinout.png)
+
 ## Définition
 
 * Répéteur :
