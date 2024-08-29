@@ -7,6 +7,8 @@ Bien venu sur le lapem wiki!
 Raspberry Pi 3 Model B
 Rasberry Pi OS Lite 64 bits
 
+![pinout](https://github.com/ckl67/lapem/blob/main/autres/Wiki_Images/raspberry_pinout.png)
+
 ## Définition
 
 * Répéteur :
@@ -52,6 +54,8 @@ Connexion ssh avec l'outil [mobaxterm](https://mobaxterm.mobatek.net/)
 ***Il peut être intéressant de connecter l'écran HDMI, et de voir l'état d'avancement après reboot !***
 
 ### Connexion
+
+![pinout](https://github.com/ckl67/lapem/blob/main/autres/Wiki_Images/raspberry_pinout_Connexion.png)
 
 Lapem intègre un point d'accès Wifi.
 Pour une question de mise à jour, debug, il faut ouvrir le Lapem est connecter Raspberry sur le réseau 
