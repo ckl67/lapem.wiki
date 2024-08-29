@@ -114,6 +114,8 @@ Pour info, il est bien évidemment possible de se connecter à travers l'interfa
 	Mot de passe : secret 
 	Plage DHCP : 10.3.141.50 - 10.3.141.254 
 
+Par la suite il faut se connecter sur l'interface RaspAp et modifier la configuration du point d'accès comme suit:
+
 SSID
 
 	SSID : LapemNetwork
